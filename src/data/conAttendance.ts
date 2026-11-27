@@ -235,6 +235,7 @@ const attendance: { [year: number]: Event[] } = {
       timeZone: timezones.eu_sweden,
       venue: "Clarion Malmö Live",
       theme: "Crime Noir",
+
       ticketNo: 5491,
       tier: "Sponsor (Bronze)",
       website: `${conWebsites.nfc}`,
@@ -247,8 +248,9 @@ const attendance: { [year: number]: Event[] } = {
       timeZone: timezones.my_kl,
       venue: "Hotel Armada PJ",
       theme: "FurGear",
+
       ticketNo: 134,
-      tier: "Satria",  // Sponsor
+      tier: "Satria", // Sponsor
       website: `${conWebsites.myfur}`,
       // website: `${conWebsites.myfur}2027`,
     },
@@ -264,12 +266,24 @@ const attendance: { [year: number]: Event[] } = {
     //   website: `${conWebsites.fwa}`,
     // },
     // {
+    //   name: conNames.lifc,
+    //   startDate: new Date(`2027-06-19${defaultMidnight}`),
+    //   endDate: new Date(`2027-06-20${beforeMidnight}`),
+    //   timeZone: timezones.singapore,
+    //   venue: "One Farrer Hotel",
+    //   theme: "Renaissance",
+
+    //   ticketNo: -1,
+    //   tier: "",
+    //   website: `${conWebsites.lifc}2027`,
+    // },
+    // {
     //   name: conNames.iwag,
     //   startDate: new Date(`2027-07-03${defaultMidnight}`),
     //   endDate: new Date(`2027-07-04${beforeMidnight}`),
     //   timeZone: timezones.id_jakarta,
-    //   venue: "ibis Styles BSD",
-    //   theme: "Electric Dreams",
+    //   venue: "Hotel Ciputra Jakarta",
+    //   theme: "Fantastic Arcana",
 
     //   // ticketNo: -1,
     //   tier: "",
