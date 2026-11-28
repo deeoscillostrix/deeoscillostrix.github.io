@@ -52,8 +52,8 @@ const Socials = () => {
 
               return (
                 <a
+                  key={socialKey}
                   {...{
-                    key: socialKey,
                     className: "tooltip",
                     "data-tip": config.dataTip,
                     href: author.socials[
