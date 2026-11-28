@@ -7,14 +7,14 @@ const PaletteButtons = ({ palette }: { palette: string[] }) => {
   return (
     <div
       className={classNames(
-        `mx-auto mb-4 grid grid-cols-3 gap-4 sm:grid-cols-4 lg:w-5/6`,
-        `md:grid-cols-7`,
+        `mx-auto mb-4 grid grid-cols-${Math.min(3, palette.length)} gap-4 sm:grid-cols-${Math.min(4, palette.length)} lg:w-5/6`,
+        `md:grid-cols-${Math.min(6, palette.length)} xl:grid-cols-${Math.min(8, palette.length)}`,
       )}
     >
       {palette.map((paletteColor, key) => (
         <button
+          key={key}
           {...{
-            key,
             style: {
               backgroundColor: paletteColor,
               outlineColor: `${paletteColor}`,
