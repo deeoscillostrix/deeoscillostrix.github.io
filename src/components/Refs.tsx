@@ -1,4 +1,3 @@
-import classNames from "classnames";
 import React from "react";
 import { HandleClipboardCopy, MyModal } from ".";
 import { artists } from "../data";
@@ -6,10 +5,7 @@ import { artists } from "../data";
 const PaletteButtons = ({ palette }: { palette: string[] }) => {
   return (
     <div
-      className={classNames(
-        `mx-auto mb-4 grid grid-cols-${Math.min(3, palette.length)} gap-4 sm:grid-cols-${Math.min(4, palette.length)} lg:w-5/6`,
-        `md:grid-cols-${Math.min(6, palette.length)} xl:grid-cols-${Math.min(8, palette.length)}`,
-      )}
+      className={`mx-auto mb-4 grid grid-cols-${Math.min(3, palette.length)} gap-4 sm:grid-cols-${Math.min(4, palette.length)} lg:w-5/6 md:grid-cols-${Math.min(6, palette.length)} xl:grid-cols-${Math.min(8, palette.length)}`}
     >
       {palette.map((paletteColor, key) => (
         <button
@@ -186,7 +182,7 @@ const Refs = () => {
   //   ...osciiRefs, ...snowtrapRefs, ...miloRefs
   // ];
 
-  function DisplayRef(image: RefImage) {
+  function DisplayRef({ image }: { image: RefImage }) {
     function DisplayRefImage() {
       return (
         <>
@@ -242,19 +238,22 @@ const Refs = () => {
         <div className="tabs tabs-box border-primary bg-amber-50">
           {[
             {
+              id: "oscillo",
               ariaLabel: "Oscillo 🦉",
               refs: osciiRefs,
             },
             {
+              id: "snowtrap",
               ariaLabel: "SnowTrap ❄️",
               refs: snowtrapRefs,
             },
             {
+              id: "milo",
               ariaLabel: "Milo 🔥",
               refs: miloRefs,
             },
           ].map((character, index) => (
-            <React.Fragment key={index}>
+            <React.Fragment key={`entry-${character.id}`}>
               <input
                 {...{ type: "radio", name: tabGroupName }}
                 className="tab text-primary me-1 shadow-md"
@@ -262,13 +261,13 @@ const Refs = () => {
                 defaultChecked={index == 0}
               />
               <div className="tab-content bg-base-100 border-base-300 text-primary max-h-[75dvh] overflow-y-auto p-4">
-                {character.refs.map((image, index) => (
-                  <>
+                {character.refs.map((image, key) => (
+                  <React.Fragment key={`${character.id}-ref${key + 1}`}>
                     <div className="galleryDisplay">
-                      <DisplayRef {...{ key: index, ...image }} />
+                      <DisplayRef {...{ image }} />
                     </div>
-                    {index < character.refs.length - 1 && <hr />}
-                  </>
+                    {key < character.refs.length - 1 && <hr />}
+                  </React.Fragment>
                 ))}
               </div>
             </React.Fragment>
