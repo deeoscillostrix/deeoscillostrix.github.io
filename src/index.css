@@ -10,20 +10,7 @@
   --font-caveat: "Caveat", sans-serif;
   --font-jetbrainsMono: "JetBrains Mono", monospace;
   --font-shantellSans: "Shantell Sans", sans-serif;
-}
 
-[data-theme="light"] {
-  --color-primary: #89623d;
-  --color-primary-content: #f3f0dc;
-  --color-secondary: #e38d37;
-  --color-accent: #00a879;
-  --color-accent-content: #f3f0dc;
-  --color-neutral: #f3f0dc;
-}
-
-@tailwind utilities;
-
-:root {
   /* Oscillo Colors */
   --color-oscii1: #dca978;
   --color-oscii2: #f3f0dc;
@@ -80,6 +67,21 @@
   --color-haruomi04: rgb(184, 167, 152);
   --color-haruomi05: rgb(106, 96, 85);
   --color-haruomi06: rgb(226, 182, 127);
+}
+
+[data-theme="light"] {
+  --color-primary: #89623d;
+  --color-primary-content: #f3f0dc;
+  --color-secondary: #e38d37;
+  --color-secondary-content: #f3f0dc;
+  --color-accent: #00a879;
+  --color-accent-content: #f3f0dc;
+  --color-neutral: #f3f0dc;
+}
+
+@tailwind utilities;
+
+:root {
 }
 
 body {
