@@ -12,13 +12,15 @@ interface RefImage {
 }
 
 const PaletteButtons = ({ palette }: { palette: string[] }) => {
-  const colsClass =
-    palette.length < 3
-      ? `grid-cols-${Math.max(1, palette.length)}`
-      : `grid-cols-3 sm:grid-cols-${Math.min(4, palette.length)} md:grid-cols-${Math.min(6, palette.length)} xl:grid-cols-${Math.min(8, palette.length)}`;
+  if (palette.length < 1) return null;
+
+  const columnCount = Math.min(palette.length, 8);
 
   return (
-    <div className={`mx-auto mb-4 grid gap-4 lg:w-5/6 ${colsClass}`}>
+    <div
+      style={{ gridTemplateColumns: `repeat(${columnCount}, minmax(0, 1fr))` }}
+      className="mx-auto mb-4 grid gap-4 lg:w-5/6"
+    >
       {palette.map((paletteColor, key) => (
         <button
           key={key}
@@ -37,55 +39,46 @@ const PaletteButtons = ({ palette }: { palette: string[] }) => {
   );
 };
 
-function DisplayRef({ image }: { image: RefImage }) {
-  function DisplayRefImage() {
-    return (
-      <>
-        <div className="galleryDisplay">
-          <div className="imgContainer">
-            <img src={image.src} alt={image.alt} loading="lazy" />
-          </div>
+const DisplayRef = ({ image }: { image: RefImage }) => {
+  return (
+    <>
+      {/* Display ref image */}
+      <div className="galleryDisplay">
+        <div className="imgContainer">
+          <img src={image.src} alt={image.alt} loading="lazy" />
         </div>
-      </>
-    );
-  }
+      </div>
 
-  function DisplayRefCredits() {
-    return (
+      {/* Display ref credits */}
       <p className="mt-2 mb-4">
         {`${image.alt} by `}
         <a
-          {...{
-            href: image.artistUrl,
-            target: "_blank",
-            rel: "noopener noreferrer",
-          }}
+          href={image.artistUrl}
+          target="_blank"
+          rel="noopener noreferrer"
           className="hover:text-primary"
         >
           {image.artist}
         </a>
         <span className="text-primary ms-2">
           <a
-            {...{ href: image.download, target: "_blank" }}
+            href={image.download}
+            target="_blank"
+            rel="noopener noreferrer"
             className="btn btn-sm btn-accent py-3! text-white transition-all duration-150 ease-in-out hover:scale-110 focus:scale-110"
           >
             Download
           </a>
         </span>
       </p>
-    );
-  }
 
-  return (
-    <>
-      <DisplayRefImage />
-      <DisplayRefCredits />
+      {/* Display palette from ref */}
       {image.palette && image.palette.length > 0 && (
-        <PaletteButtons palette={image.palette!} />
+        <PaletteButtons palette={image.palette} />
       )}
     </>
   );
-}
+};
 
 const Refs = () => {
   const modalId = "modal_refs";
@@ -260,7 +253,8 @@ const Refs = () => {
           ].map((character, index) => (
             <React.Fragment key={`entry-${character.id}`}>
               <input
-                {...{ type: "radio", name: tabGroupName }}
+                type="radio"
+                name={tabGroupName}
                 className="tab text-primary me-1 shadow-md"
                 aria-label={character.ariaLabel}
                 defaultChecked={index == 0}
