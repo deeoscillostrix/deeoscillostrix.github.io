@@ -2,11 +2,23 @@ import React from "react";
 import { HandleClipboardCopy, MyModal } from ".";
 import { artists } from "../data";
 
+interface RefImage {
+  src: string;
+  alt: string;
+  download: string;
+  artist: string;
+  artistUrl: string;
+  palette?: string[];
+}
+
 const PaletteButtons = ({ palette }: { palette: string[] }) => {
+  const colsClass =
+    palette.length < 3
+      ? `grid-cols-${Math.max(1, palette.length)}`
+      : `grid-cols-3 sm:grid-cols-${Math.min(4, palette.length)} md:grid-cols-${Math.min(6, palette.length)} xl:grid-cols-${Math.min(8, palette.length)}`;
+
   return (
-    <div
-      className={`mx-auto mb-4 grid grid-cols-${Math.min(3, palette.length)} gap-4 sm:grid-cols-${Math.min(4, palette.length)} lg:w-5/6 md:grid-cols-${Math.min(6, palette.length)} xl:grid-cols-${Math.min(8, palette.length)}`}
-    >
+    <div className={`mx-auto mb-4 grid gap-4 lg:w-5/6 ${colsClass}`}>
       {palette.map((paletteColor, key) => (
         <button
           key={key}
@@ -25,20 +37,61 @@ const PaletteButtons = ({ palette }: { palette: string[] }) => {
   );
 };
 
+function DisplayRef({ image }: { image: RefImage }) {
+  function DisplayRefImage() {
+    return (
+      <>
+        <div className="galleryDisplay">
+          <div className="imgContainer">
+            <img src={image.src} alt={image.alt} loading="lazy" />
+          </div>
+        </div>
+      </>
+    );
+  }
+
+  function DisplayRefCredits() {
+    return (
+      <p className="mt-2 mb-4">
+        {`${image.alt} by `}
+        <a
+          {...{
+            href: image.artistUrl,
+            target: "_blank",
+            rel: "noopener noreferrer",
+          }}
+          className="hover:text-primary"
+        >
+          {image.artist}
+        </a>
+        <span className="text-primary ms-2">
+          <a
+            {...{ href: image.download, target: "_blank" }}
+            className="btn btn-sm btn-accent py-3! text-white transition-all duration-150 ease-in-out hover:scale-110 focus:scale-110"
+          >
+            Download
+          </a>
+        </span>
+      </p>
+    );
+  }
+
+  return (
+    <>
+      <DisplayRefImage />
+      <DisplayRefCredits />
+      {image.palette && image.palette.length > 0 && (
+        <PaletteButtons palette={image.palette!} />
+      )}
+    </>
+  );
+}
+
 const Refs = () => {
   const modalId = "modal_refs";
   const title = "Character Refs";
 
   const tabGroupName = "tabs-refs";
-
-  interface RefImage {
-    src: string;
-    alt: string;
-    download: string;
-    artist: string;
-    artistUrl: string;
-    palette?: string[];
-  }
 
   const osciiRefs: RefImage[] = [
     {
@@ -182,54 +235,6 @@ const Refs = () => {
   //   ...osciiRefs, ...snowtrapRefs, ...miloRefs
   // ];
 
-  function DisplayRef({ image }: { image: RefImage }) {
-    function DisplayRefImage() {
-      return (
-        <>
-          <div className="galleryDisplay">
-            <div className="imgContainer">
-              <img src={image.src} alt={image.alt} loading="lazy" />
-            </div>
-          </div>
-        </>
-      );
-    }
-
-    function DisplayRefCredits() {
-      return (
-        <p className="mt-2 mb-4">
-          {`${image.alt} by `}
-          <a
-            {...{
-              href: image.artistUrl,
-              target: "_blank",
-              rel: "noopener",
-            }}
-            className="hover:text-primary"
-          >
-            {image.artist}
-          </a>
-          <span className="text-primary ms-2">
-            <a
-              {...{ href: image.download, target: "_blank" }}
-              className="btn btn-sm btn-accent py-3! text-white transition-all duration-150 ease-in-out hover:scale-110 focus:scale-110"
-            >
-              Download
-            </a>
-          </span>
-        </p>
-      );
-    }
-
-    return (
-      <>
-        <DisplayRefImage />
-        <DisplayRefCredits />
-        {"palette" in image && <PaletteButtons palette={image.palette!} />}
-      </>
-    );
-  }
-
   return (
     <>
       <MyModal
@@ -263,9 +268,7 @@ const Refs = () => {
               <div className="tab-content bg-base-100 border-base-300 text-primary max-h-[75dvh] overflow-y-auto p-4">
                 {character.refs.map((image, key) => (
                   <React.Fragment key={`${character.id}-ref${key + 1}`}>
-                    <div className="galleryDisplay">
-                      <DisplayRef {...{ image }} />
-                    </div>
+                    <DisplayRef {...{ image }} />
                     {key < character.refs.length - 1 && <hr />}
                   </React.Fragment>
                 ))}
