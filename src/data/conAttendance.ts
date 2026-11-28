@@ -35,6 +35,7 @@ const defaultMidnight = "T00:00:00";
 const beforeMidnight = "T23:59:59";
 
 export interface Event {
+  codename: string;
   name: string;
   startDate: Date;
   endDate: Date;
@@ -46,23 +47,6 @@ export interface Event {
   ticketNo?: number | -1;
   tier?: string;
 }
-
-const conNames = {
-  ac: "Anthrocon 🇺🇸", // am_est
-  bah: "Borneo Anthro Hub 🇲🇾",
-  cfz: "Confuzzled 🇬🇧", // eu_london
-  furban: "Furban Jungle 🇭🇰",
-  furdu: "Furry Down Under 🇦🇺", // au_bne
-  furdu_tot: "Furry Down Under: Tails of Terror 🇦🇺", // au_bne
-  furum: "Furs Upon Malaysia 🇲🇾",
-  fwa: "Furry Weekend Atlanta 🇺🇸", // am_est
-  iwag: "Indonesian Weekend Anthro Gathering 🇮🇩", // id_jakarta
-  lifc: "Little Island Fur Con 🇸🇬",
-  myfur: "MYFur 🇲🇾",
-  nfc: "NordicFuzzCon 🇸🇪", // eu_sweden
-  pawai: "Party Along with Anthro Indonesia 🇮🇩", // id_bali
-  waff: "WA Fur Frenzy 🇦🇺", //au_per
-};
 
 const conWebsites = {
   archive: {
@@ -85,13 +69,98 @@ const conWebsites = {
   waff: "https://waff.net.au/",
 };
 
+const convention = {
+  ac: {
+    codename: "ac",
+    name: "Anthrocon 🇺🇸", // am_est
+    timeZone: timezones.am_est,
+    website: conWebsites.ac,
+  },
+  bah: {
+    codename: "bah",
+    name: "Borneo Anthro Hub 🇲🇾",
+    timeZone: timezones.my_borneo,
+    website: conWebsites.bah,
+  },
+  cfz: {
+    codename: "cfz",
+    name: "Confuzzled 🇬🇧", // eu_london
+    timeZone: timezones.eu_london,
+    website: conWebsites.cfz,
+  },
+  furban: {
+    codename: "furban",
+    name: "Furban Jungle 🇭🇰",
+    timeZone: timezones.hongkong,
+    website: conWebsites.furban,
+  },
+  furdu: {
+    codename: "furdu",
+    name: "Furry Down Under 🇦🇺", // au_bne
+    timeZone: timezones.au_bne,
+    website: conWebsites.furdu,
+  },
+  furdu_tot: {
+    codename: "furdu_tot",
+    name: "Furry Down Under: Tails of Terror 🇦🇺", // au_bne
+    timeZone: timezones.au_bne,
+  },
+  furum: {
+    codename: "furum",
+    name: "Furs Upon Malaysia 🇲🇾",
+    timeZone: timezones.my_kl,
+    website: conWebsites.furum,
+  },
+  fwa: {
+    codename: "fwa",
+    name: "Furry Weekend Atlanta 🇺🇸", // am_est
+    timeZone: timezones.am_est,
+    website: conWebsites.fwa,
+  },
+  iwag: {
+    codename: "iwag",
+    name: "Indonesian Weekend Anthro Gathering 🇮🇩", // id_jakarta
+    timeZone: timezones.id_jakarta,
+    website: conWebsites.iwag,
+  },
+  lifc: {
+    codename: "lifc",
+    name: "Little Island Fur Con 🇸🇬",
+    timeZone: timezones.singapore,
+    website: conWebsites.lifc,
+  },
+  myfur: {
+    codename: "myfur",
+    name: "MYFur 🇲🇾",
+    timeZone: timezones.my_kl,
+    website: conWebsites.myfur,
+  },
+  nfc: {
+    codename: "nfc",
+    name: "NordicFuzzCon 🇸🇪", // eu_sweden
+    timeZone: timezones.eu_sweden,
+    website: conWebsites.nfc,
+  },
+  pawai: {
+    codename: "pawai",
+    name: "Party Along with Anthro Indonesia 🇮🇩", // id_bali
+    timeZone: timezones.id_bali,
+    website: conWebsites.pawai,
+  },
+  waff: {
+    codename: "waff",
+    name: "WA Fur Frenzy 🇦🇺", //au_per
+    timeZone: timezones.au_per,
+    website: conWebsites.waff,
+  },
+};
+
 const attendance: { [year: number]: Event[] } = {
   2023: [
     {
-      name: conNames.lifc,
+      ...convention.lifc,
       startDate: new Date(`2023-06-10${defaultMidnight}`),
       endDate: new Date(`2023-06-11${beforeMidnight}`),
-      timeZone: timezones.singapore,
       venue: "Resorts World Sentosa Convention Centre",
       theme: "Swords & Sorcery",
 
@@ -102,10 +171,9 @@ const attendance: { [year: number]: Event[] } = {
   ],
   2024: [
     {
-      name: conNames.lifc,
+      ...convention.lifc,
       startDate: new Date(`2024-07-06${defaultMidnight}`),
       endDate: new Date(`2024-07-07${beforeMidnight}`),
-      timeZone: timezones.singapore,
       venue: "One Farrer Hotel",
       theme: "Bloom and Gloom",
 
@@ -114,10 +182,9 @@ const attendance: { [year: number]: Event[] } = {
       website: `${conWebsites.lifc}2024`,
     },
     {
-      name: conNames.furum,
+      ...convention.furum,
       venue: "Hotel Armada PJ",
       theme: "Furkini Bottom",
-      timeZone: timezones.my_kl,
       startDate: new Date(`2024-12-07${defaultMidnight}`),
       endDate: new Date(`2024-12-08${beforeMidnight}`),
 
@@ -128,10 +195,9 @@ const attendance: { [year: number]: Event[] } = {
   ],
   2025: [
     {
-      name: conNames.lifc,
+      ...convention.lifc,
       startDate: new Date(`2025-06-14${defaultMidnight}`),
       endDate: new Date(`2025-06-15${beforeMidnight}`),
-      timeZone: timezones.singapore,
       venue: "One Farrer Hotel",
       theme: "Retro Arcade",
 
@@ -140,10 +206,9 @@ const attendance: { [year: number]: Event[] } = {
       website: `${conWebsites.lifc}2025`,
     },
     {
-      name: conNames.iwag,
+      ...convention.iwag,
       startDate: new Date(`2025-07-12${defaultMidnight}`),
       endDate: new Date(`2025-07-13${beforeMidnight}`),
-      timeZone: timezones.id_jakarta,
       venue: "ibis Styles BSD",
       theme: "IWAG: Return of the Wild",
 
@@ -152,10 +217,9 @@ const attendance: { [year: number]: Event[] } = {
       website: `${conWebsites.archive.iwag}2025`,
     },
     {
-      name: conNames.furum,
+      ...convention.furum,
       startDate: new Date(`2025-12-13${defaultMidnight}`),
       endDate: new Date(`2025-12-14${beforeMidnight}`),
-      timeZone: timezones.my_kl,
       venue: "Hotel Armada PJ",
       theme: "Fur Piece",
 
@@ -166,10 +230,9 @@ const attendance: { [year: number]: Event[] } = {
   ],
   2026: [
     {
-      name: conNames.myfur,
+      ...convention.myfur,
       startDate: new Date(`2026-05-02${defaultMidnight}`),
       endDate: new Date(`2026-05-02${beforeMidnight}`),
-      timeZone: timezones.my_kl,
       venue: "Dorsett Grand Subang",
       theme: "MYFur's Got Talent",
 
@@ -178,10 +241,9 @@ const attendance: { [year: number]: Event[] } = {
       website: `${conWebsites.myfur}2026`,
     },
     {
-      name: conNames.lifc,
+      ...convention.lifc,
       startDate: new Date(`2026-06-13${defaultMidnight}`),
       endDate: new Date(`2026-06-14${beforeMidnight}`),
-      timeZone: timezones.singapore,
       venue: "One Farrer Hotel",
       theme: "Mission Impawssible",
 
@@ -190,10 +252,9 @@ const attendance: { [year: number]: Event[] } = {
       website: `${conWebsites.lifc}2026`,
     },
     {
-      name: conNames.bah,
+      ...convention.bah,
       startDate: new Date(`2026-06-20${defaultMidnight}`),
       endDate: new Date(`2026-06-21${beforeMidnight}`),
-      timeZone: timezones.my_borneo,
       venue: "Horizon Hotel Kota Kinabalu",
       theme: "Adventure Below the Wind",
 
@@ -202,23 +263,20 @@ const attendance: { [year: number]: Event[] } = {
       website: `${conWebsites.bah}2026`,
     },
     {
-      name: conNames.iwag,
+      ...convention.iwag,
       startDate: new Date(`2026-07-04${defaultMidnight}`),
       endDate: new Date(`2026-07-05${beforeMidnight}`),
-      timeZone: timezones.id_jakarta,
       venue: "ibis Styles BSD",
       theme: "Electric Dreams",
 
       ticketNo: 481,
       tier: "Cipher",
       website: `${conWebsites.archive.iwag}2026`,
-      // website: `${conWebsites.iwag}`,
     },
     {
-      name: conNames.furum,
+      ...convention.furum,
       startDate: new Date(`2026-12-11${defaultMidnight}`),
       endDate: new Date(`2026-12-13${beforeMidnight}`),
-      timeZone: timezones.my_kl,
       venue: "M World Hotel Petaling Jaya",
       theme: "FURUM X",
 
@@ -229,88 +287,79 @@ const attendance: { [year: number]: Event[] } = {
   ],
   2027: [
     {
-      name: conNames.nfc,
+      ...convention.nfc,
       startDate: new Date(`2027-02-24${defaultMidnight}`),
       endDate: new Date(`2027-02-27${beforeMidnight}`),
-      timeZone: timezones.eu_sweden,
       venue: "Clarion Malmö Live",
       theme: "Crime Noir",
 
       ticketNo: 5491,
       tier: "Sponsor (Bronze)",
-      website: `${conWebsites.nfc}`,
       // website: `${conWebsites.archive.nfc}2027/live`,
     },
     {
-      name: conNames.myfur,
+      ...convention.myfur,
       startDate: new Date(`2027-04-24${defaultMidnight}`),
       endDate: new Date(`2027-04-25${beforeMidnight}`),
-      timeZone: timezones.my_kl,
       venue: "Hotel Armada PJ",
       theme: "FurGear",
 
       ticketNo: 134,
       tier: "Satria", // Sponsor
-      website: `${conWebsites.myfur}`,
       // website: `${conWebsites.myfur}2027`,
     },
     // {
-    //   name: conNames.fwa,
+    //   ...convention.fwa,
     //   startDate: new Date(`2027-05-06${defaultMidnight}`),
     //   endDate: new Date(`2027-05-09${beforeMidnight}`),
-    //   timeZone: timezones.am_est,
     //   venue: "Marriott Marquis",
     //   theme: "",
+
     //   // ticketNo: -1,
     //   tier: "",
-    //   website: `${conWebsites.fwa}`,
     // },
     // {
-    //   name: conNames.lifc,
+    //   ...convention.lifc,
     //   startDate: new Date(`2027-06-19${defaultMidnight}`),
     //   endDate: new Date(`2027-06-20${beforeMidnight}`),
-    //   timeZone: timezones.singapore,
     //   venue: "One Farrer Hotel",
     //   theme: "Renaissance",
 
     //   ticketNo: -1,
     //   tier: "",
-    //   website: `${conWebsites.lifc}2027`,
+    //   // website: `${conWebsites.lifc}2027`,
     // },
     // {
-    //   name: conNames.iwag,
+    //   ...convention.iwag,
     //   startDate: new Date(`2027-07-03${defaultMidnight}`),
     //   endDate: new Date(`2027-07-04${beforeMidnight}`),
-    //   timeZone: timezones.id_jakarta,
     //   venue: "Hotel Ciputra Jakarta",
     //   theme: "Fantastic Arcana",
 
     //   // ticketNo: -1,
     //   tier: "",
-    //   website: `${conWebsites.iwag}`,
+    //   // website: `${conWebsites.archive.iwag}2027`,
     // },
     // {
-    //   name: conNames.bah,
+    //   ...convention.bah,
     //   startDate: new Date(`2027-07-10${defaultMidnight}`),
     //   endDate: new Date(`2027-07-11${beforeMidnight}`),
-    //   timeZone: timezones.my_borneo,
     //   venue: "Horizon Hotel Kota Kinabalu",
     //   theme: "Tinyverse Garden",
 
     //   // ticketNo: -1,
     //   tier: "",
-    //   website: `${conWebsites.bah}2027`,
+    //   // website: `${conWebsites.bah}2027`,
     // },
     // {
-    //   name: conNames.furban,
+    //   ...convention.furban,
     //   startDate: new Date(`2027-08-07${defaultMidnight}`),
     //   endDate: new Date(`2027-08-08${beforeMidnight}`),
-    //   timeZone: timezones.hongkong,
     //   venue: "Eaton HK, Yau Ta Mei",
     //   theme: "Street Life",
+
     //   // ticketNo: -1,
     //   tier: "",
-    //   website: `${conWebsites.fwa}`,
     // },
   ],
 };

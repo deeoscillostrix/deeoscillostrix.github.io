@@ -110,15 +110,15 @@ const AttendanceTabs = () => {
           type="radio"
           name={tabGroupName}
           className="tab text-primary me-1 shadow-md"
-          aria-label={`${attYear} ${(isCurrentYear(attYear) ? `⭐` : "")}`}
+          aria-label={`${attYear} ${isCurrentYear(attYear) ? `⭐` : ""}`}
           // aria-label={attYear + " " + (isCurrentYear(attYear) ? `⭐` : "")}
           defaultChecked={isCurrentYear(attYear)}
         />
         <div className="tab-content bg-base-100 border-base-300 text-primary max-h-72 overflow-y-auto p-4">
           <ul className="text-left text-sm">
             {conAttendance[parseInt(attYear)].map((con, key) => (
-              <>
-                <li key={key} className="py-1">
+              <React.Fragment key={`con${attYear}-${con.codename}`}>
+                <li className="py-1">
                   <span className="font-medium">
                     {MyDateParser(con.startDate)}
                     {MyDateParser(con.endDate) !== MyDateParser(con.startDate)
@@ -140,7 +140,7 @@ const AttendanceTabs = () => {
                   {isComingSoon(con.startDate, con.endDate)}
                 </li>
                 {key < conAttendance[parseInt(attYear)].length - 1 && <hr />}
-              </>
+              </React.Fragment>
             ))}
           </ul>
         </div>
@@ -157,8 +157,8 @@ const AttendanceTabs = () => {
         {Object.keys(conAttendance)
           .sort((a, b) => parseInt(b) - parseInt(a)) // sort years in descending order
           .filter((attYear) => hasYearAnyConventions(parseInt(attYear)))
-          .map((attYear, key) => (
-            <ConsEntry {...{ attYear, key }} />
+          .map((attYear) => (
+            <ConsEntry key={`con${attYear}`} {...{ attYear }} />
           ))}
       </div>
     </>
