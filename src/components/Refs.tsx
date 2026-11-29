@@ -14,12 +14,12 @@ interface RefImage {
 const PaletteButtons = ({ palette }: { palette: string[] }) => {
   if (palette.length < 1) return null;
 
-  const columnCount = Math.min(palette.length, 6);
+  // const columnCount = Math.min(palette.length, 6);
 
   return (
     <div
-      style={{ gridTemplateColumns: `repeat(${columnCount}, minmax(0, 1fr))` }}
-      className="mx-auto mb-4 grid gap-4 lg:w-5/6"
+      // style={{ gridTemplateColumns: `repeat(${columnCount}, minmax(0, 1fr))` }}
+      className="mx-auto mb-4 grid gap-4 lg:w-5/6 grid-cols-3 sm:grid-cols-5 md:grid-cols-6 xl:grid-cols-7 3xl:grid-cols-8"
     >
       {palette.map((paletteColor, key) => (
         <button
