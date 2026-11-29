@@ -1,6 +1,7 @@
 import React from "react";
-import { HandleClipboardCopy, MyModal } from ".";
+import { MyModal } from ".";
 import { artists } from "../data";
+import { handleClipboardCopy } from "../utils";
 
 interface RefImage {
   src: string;
@@ -30,7 +31,7 @@ const PaletteButtons = ({ palette }: { palette: string[] }) => {
               outlineColor: `${paletteColor}`,
             },
             "data-tip": paletteColor.toUpperCase(),
-            onClick: () => HandleClipboardCopy(paletteColor.toUpperCase()),
+            onClick: () => handleClipboardCopy(paletteColor.toUpperCase()),
           }}
           className="btn btn-sm tooltip mx-auto h-15 w-25 border-none transition ease-in-out hover:scale-110 focus-visible:outline-2"
         ></button>
