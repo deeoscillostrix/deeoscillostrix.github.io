@@ -49,7 +49,7 @@ const FANTASY_ART: ArtItem[] = [
   },
   {
     src: "/images/oscii-cafe.webp",
-    alt: "Oscii at Café",
+    alt: "Enjoying the Quiet at the Café",
     artist: artists.rencielart.handle,
     artistUrl: artists.rencielart.website,
   },
