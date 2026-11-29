@@ -23,7 +23,7 @@
 }
 
 #socialIcons a {
-  @apply m-3 text-3xl text-koscii7 transition ease-in-out hover:scale-150 hover:cursor-pointer;
+  @apply text-koscii07 m-3 text-3xl transition ease-in-out hover:scale-150 hover:cursor-pointer;
 
   /* &:before {
     @apply text-black;

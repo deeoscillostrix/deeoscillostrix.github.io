@@ -12,41 +12,41 @@
   --font-shantellSans: "Shantell Sans", sans-serif;
 
   /* Oscillo Colors */
-  --color-oscii1: #dca978;
-  --color-oscii2: #f3f0dc;
-  --color-oscii3: #89623d;
-  --color-oscii4: #00a879;
-  --color-oscii5: #ffe002;
-  --color-oscii6: #e38d37;
-  --color-oscii7: #1b603d;
-  --color-oscii8: #063a20;
+  --color-oscii01: #dca978;
+  --color-oscii02: #f3f0dc;
+  --color-oscii03: #89623d;
+  --color-oscii04: #00a879;
+  --color-oscii05: #ffe002;
+  --color-oscii06: #e38d37;
+  --color-oscii07: #1b603d;
+  --color-oscii08: #063a20;
 
   /* Kid Oscillo Colors */
-  --color-koscii1: #a7886b;
-  --color-koscii2: #fff4e3;
-  --color-koscii3: #59a482;
-  --color-koscii4: #fb9e00;
-  --color-koscii5: #ffe002;
-  --color-koscii6: #e38d37;
-  --color-koscii7: #733229;
-  --color-koscii8: #ac4a3d;
+  --color-koscii01: #a7886b;
+  --color-koscii02: #fff4e3;
+  --color-koscii03: #59a482;
+  --color-koscii04: #fb9e00;
+  --color-koscii05: #ffe002;
+  --color-koscii06: #e38d37;
+  --color-koscii07: #733229;
+  --color-koscii08: #ac4a3d;
 
   /* Teen Oscii Colors */
-  --color-toscii1: #dca979;
-  --color-toscii2: #a7886b;
-  --color-toscii3: #fdf2e1;
-  --color-toscii4: #5ba582;
-  --color-toscii5: #e48c36;
-  --color-toscii6: #fce105;
+  --color-toscii01: #dca979;
+  --color-toscii02: #a7886b;
+  --color-toscii03: #fdf2e1;
+  --color-toscii04: #5ba582;
+  --color-toscii05: #e48c36;
+  --color-toscii06: #fce105;
 
   /* SnowTrap Colors */
-  --color-snowtrap1: #d1fffe;
-  --color-snowtrap2: #6fe6fa;
-  --color-snowtrap3: #62d463;
-  --color-snowtrap4: #ff9a50;
-  --color-snowtrap5: #ffeea6;
-  --color-snowtrap6: #ff6b26;
-  --color-snowtrap7: #03147c;
+  --color-snowtrap01: #d1fffe;
+  --color-snowtrap02: #6fe6fa;
+  --color-snowtrap03: #62d463;
+  --color-snowtrap04: #ff9a50;
+  --color-snowtrap05: #ffeea6;
+  --color-snowtrap06: #ff6b26;
+  --color-snowtrap07: #03147c;
 
   /* Milo Colors */
   --color-milo01: #ff4f2e;
@@ -131,7 +131,7 @@ button {
   }
 
   &.btn-modal {
-    @apply py-6 md:py-0;
+    @apply rounded-full py-6 md:py-0;
   }
 
   &.tooltip {
