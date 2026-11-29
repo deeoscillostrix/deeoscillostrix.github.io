@@ -23,7 +23,7 @@ interface AlmanacEntry {
 const ALMANAC_ENTRIES: AlmanacEntry[] = [
   {
     id: "oscillo",
-    modalId: "modal_abtOscillo",
+    modalId: "modal-abtOscillo",
     title: "About Oscillo 🦉",
     image: {
       src: "/images/owl comm_stroke.webp",
