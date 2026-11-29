@@ -52,7 +52,7 @@ const MyModal = ({
       <div id={modalId} className={`modal ${open ? "modal-open" : ""}`}>
         <div className={`modal-box ${modalSizeClass}`}>
           <button
-            className="btn btn-sm btn-circle btn-ghost absolute top-2 right-2"
+            className="btn btn-sm btn-circle btn-ghost btn-modal absolute top-2 right-2"
             onClick={() => setOpen(false)}
           >
             ✕

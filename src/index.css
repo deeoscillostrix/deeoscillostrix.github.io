@@ -81,8 +81,8 @@
 
 @tailwind utilities;
 
-:root {
-}
+/* :root {
+} */
 
 body {
   @apply font-shantellSans relative m-0 min-h-svh min-w-[320px] bg-[url('/images/wallpaper.webp')] bg-size-[800px] text-black;
@@ -128,6 +128,10 @@ a,
 button {
   &.btn {
     @apply rounded-xl py-6;
+  }
+
+  &.btn-modal {
+    @apply py-6 md:py-0;
   }
 
   &.tooltip {
