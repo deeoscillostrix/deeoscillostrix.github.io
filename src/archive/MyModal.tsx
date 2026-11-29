@@ -1,4 +1,4 @@
-import { type ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 import { modalSizes } from "../data";
 
 const MyModal = ({
@@ -28,16 +28,14 @@ const MyModal = ({
       ms = modalSizes.small;
   }
 
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const openModal = () => dialogRef.current?.showModal();
+
   return (
     <>
       <button
         className={`btn ${btnStyle} btn-outline m-2 transition-all ease-in-out hover:scale-110`}
-        onClick={() => {
-          const modal = document.querySelector(
-            `#${modalId}`
-          ) as HTMLDialogElement;
-          modal!.showModal();
-        }}
+        onClick={openModal}
       >
         {title}
       </button>
@@ -49,7 +47,7 @@ const MyModal = ({
         <div className={ms}>
           <form method="dialog">
             {/* if there is a button in form, it will close the modal */}
-            <button className="btn btn-sm btn-circle btn-ghost absolute right-2 top-2">
+            <button className="btn btn-sm btn-circle btn-ghost absolute top-2 right-2">
               ✕
             </button>
           </form>
@@ -58,7 +56,7 @@ const MyModal = ({
           {showTitle && <h3>{title}</h3>}
 
           {/* modal viewable content goes in here */}
-          <div className="lg:w-5/6 mx-auto">{children}</div>
+          <div className="mx-auto lg:w-5/6">{children}</div>
         </div>
       </dialog>
     </>
