@@ -1,18 +1,26 @@
-import { createElement } from "react";
 import { MyModal } from ".";
 import { author, conAttendance, iconMap } from "../data";
+
+type SocialKey = keyof typeof author.socials;
+
+const TEXTING_SOCIALS = new Set<SocialKey>(["telegram", "discord"]);
 
 // show texting socials only for 31 days after a recently completed event ends
 function displayTextingSocials(): boolean {
   const today = new Date();
-  const attendanceThisYear = conAttendance[today.getFullYear()];
+  const currentYear = today.getFullYear();
   const numExtraDays = 31;
 
+  const candidateCons = [
+    ...(conAttendance[currentYear - 1] ?? []),
+    ...(conAttendance[currentYear] ?? []),
+  ];
+
   // if no attendance data
-  if (!attendanceThisYear) return false;
+  if (candidateCons.length < 1) return false;
 
   // iterate through each convention attendance in the year
-  for (const currentCon of attendanceThisYear) {
+  for (const currentCon of candidateCons) {
     // obtain the start and end dates of each con
     const startDate = new Date(currentCon.startDate);
     const originalEndDate = new Date(currentCon.endDate);
@@ -30,44 +38,43 @@ function displayTextingSocials(): boolean {
 }
 
 const Socials = () => {
-  const modalId = "modal_socials";
-  const title = "Socials";
+  const showTextingSocials = displayTextingSocials();
+  const socialKeys = Object.keys(author.socials) as SocialKey[];
+
+  const visibleSocials = socialKeys.filter((socialKey) =>
+    TEXTING_SOCIALS.has(socialKey) ? showTextingSocials : true,
+  );
 
   return (
     <>
-      <MyModal modalId={modalId} title={title}>
+      <MyModal modalId="modal_socials" title="Socials">
         {/* <p>Let's keep in touch!</p> */}
         <p>You can connect with me here to find out what I'm up to!</p>
 
-        <p id="socialIcons">
-          {Object.keys(author.socials)
-            .filter((socialKey) => {
-              // only show Telegram and Discord contacts if within convention time or 14 days after convention ends
-              return ["telegram", "discord"].includes(socialKey)
-                ? displayTextingSocials()
-                : true;
-            })
-            .map((socialKey) => {
-              const config = iconMap[socialKey];
+        <div id="socialIcons">
+          {visibleSocials.map((socialKey) => {
+            const config = iconMap[socialKey];
+            const href = author.socials[socialKey];
 
-              return (
-                <a
-                  key={socialKey}
-                  {...{
-                    className: "tooltip",
-                    "data-tip": config.dataTip,
-                    href: author.socials[
-                      socialKey as keyof typeof author.socials
-                    ],
-                    target: "_blank",
-                    rel: "noopener",
-                  }}
-                >
-                  {createElement(config.iconImport)}
-                </a>
-              );
-            })}
-        </p>
+            if (!config || !href) return null;
+
+            const IconComponent = config.iconImport;
+
+            return (
+              <a
+                key={socialKey}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="tooltip"
+                data-tip={config.dataTip}
+                aria-label={config.dataTip}
+              >
+                <IconComponent />
+              </a>
+            );
+          })}
+        </div>
       </MyModal>
     </>
   );
