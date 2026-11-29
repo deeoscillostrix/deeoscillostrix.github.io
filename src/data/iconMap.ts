@@ -19,7 +19,8 @@ import { MdOutlineCatchingPokemon } from "react-icons/md";
 import { SiKofi } from "react-icons/si";
 import { TbCardsFilled } from "react-icons/tb";
 
-const iconMap: { [key: string]: { iconImport: IconType; dataTip: string } } = {
+// const iconMap: { [key: string]: { iconImport: IconType; dataTip: string } } = {
+const iconMap: Record<string, {iconImport: IconType, dataTip: string}> = {
   telegram: { iconImport: FaTelegram, dataTip: "Telegram" },
   discord: { iconImport: FaDiscord, dataTip: "Discord" },
   instagram: { iconImport: FaInstagram, dataTip: "Instagram" },

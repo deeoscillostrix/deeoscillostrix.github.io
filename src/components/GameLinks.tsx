@@ -1,49 +1,36 @@
 import { ClipboardLink, MyModal } from ".";
 import { author } from "../data";
 
-const getGameName = (codeType: string) => {
-  switch (codeType) {
-    case "switch":
-      return "Switch Friend Code";
-    case "pokemonGo":
-      return "Pokémon GO";
-    case "pokemonSleep":
-      return "Pokémon Sleep";
-    case "pokemonTCGP":
-      return "Pokémon TCGP";
-    // case "tailtag":
-    //   return "TailTag";
-    default:
-      return codeType;
-  }
+const GAME_LABELS: Record<string, string> = {
+  switch: "Switch Friend Code",
+  pokemonGo: "Pokémon GO",
+  pokemonSleep: "Pokémon Sleep",
+  pokemonTCGP: "Pokémon TCGP",
+  // tailtag: "TailTag",
 };
 
+const HIDDEN_CODES = new Set(["tailtag"]);
+
 const GameLinks = () => {
-  const modalId = "modal_copyLinks";
-  const title = "Game Links";
+  const visibleCodes = Object.entries(author.friendCodes).filter(
+    ([codeType]) => !HIDDEN_CODES.has(codeType),
+  );
 
   return (
-    <MyModal {...{ modalId, title }}>
+    <MyModal modalId="modal_copyLinks" title="Game Links">
       <p>Click any of the following to copy to clipboard.</p>
 
       <p>
-        {Object.keys(author.friendCodes)
-          .filter((codeType) => !["tailtag"].includes(codeType))
-          .map((codeType, index) => (
-            <span key={index}>
-              <ClipboardLink
-                {...{
-                  dataValue:
-                    author.friendCodes[
-                      codeType as keyof typeof author.friendCodes
-                    ],
-                  isButton: true,
-                }}
-              >
-                {getGameName(codeType)}
-              </ClipboardLink>
-            </span>
-          ))}
+        {visibleCodes.map(([codeType, codeValue]) => (
+          <ClipboardLink
+            key={codeType}
+            dataValue={codeValue}
+            isButton
+            className="m-0"
+          >
+            {GAME_LABELS[codeType] ?? codeType}
+          </ClipboardLink>
+        ))}
       </p>
     </MyModal>
   );
