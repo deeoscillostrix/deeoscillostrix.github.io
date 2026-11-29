@@ -14,7 +14,7 @@ interface RefImage {
 const PaletteButtons = ({ palette }: { palette: string[] }) => {
   if (palette.length < 1) return null;
 
-  const columnCount = Math.min(palette.length, 8);
+  const columnCount = Math.min(palette.length, 6);
 
   return (
     <div
