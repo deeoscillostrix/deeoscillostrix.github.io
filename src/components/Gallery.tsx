@@ -70,13 +70,13 @@ const APOCALYPSE_ART: ArtItem[] = [
   },
   {
     src: "/images/oscii-night-apocalypse.webp",
-    alt: "Oscii Apocalyptic Night",
+    alt: "Navigating through A Hellish Apocalyptic Night",
     artist: artists.orcaowlart.handle,
     artistUrl: artists.orcaowlart.website,
   },
   {
     src: "/images/oscii-library.webp",
-    alt: "Oscii at Library Ruins",
+    alt: "Oscillo at Library Ruins",
     artist: artists.aishasoup.handle,
     artistUrl: artists.aishasoup.website,
   },
