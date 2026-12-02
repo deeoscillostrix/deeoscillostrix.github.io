@@ -12,6 +12,10 @@
   @apply mx-auto max-w-75;
 }
 
+.almanacCoverImg {
+  @apply mx-auto xl:max-w-4/5 2xl:max-w-3/4;
+}
+
 #socialIcons,
 #copyLinks {
   /* @apply flex flex-row flex-wrap justify-center mb-8; */

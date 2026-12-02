@@ -2,6 +2,7 @@ const prefix = {
   fiverr: "https://fiverr.com/",
   twitter: "https://twitter.com/",
   instagram: "https://instagram.com/",
+  vgen: "https://vgen.co/"
 };
 
 export default {
@@ -63,6 +64,12 @@ export default {
     handle: "@rencielart",
     instagram: prefix.instagram + "rencielart",
     website: "https://renciel.com/",
+  },
+  teevz: {
+    handle: "@teevz",
+    instagram: prefix.instagram + "teevzart",
+    website: "https://teevz.com",
+    vgen: prefix.vgen + "Teevz",
   },
 
   // Artists for Fursuits and/or Wearables

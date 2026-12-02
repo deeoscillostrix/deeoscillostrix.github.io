@@ -7,6 +7,7 @@ interface MyModalProps {
   btnStyle?: string;
   modalSize?: string;
   showTitle?: boolean;
+  className?: string;
   children: ReactNode;
 }
 
@@ -18,6 +19,7 @@ const MyModal = ({
   btnStyle = "btn-primary",
   modalSize = "small",
   showTitle = true,
+  className = "",
   children,
 }: MyModalProps) => {
   const [open, setOpen] = useState(false);
@@ -44,7 +46,7 @@ const MyModal = ({
   return (
     <>
       <button
-        className={`btn ${btnStyle} btn-outline m-2 transition-all ease-in-out hover:scale-110`}
+        className={`btn ${btnStyle} btn-outline m-2 transition-all ease-in-out hover:scale-110 ${className}`}
         onClick={() => setOpen(true)}
       >
         {title}

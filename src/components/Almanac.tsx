@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
+import React from "react";
 import { MyModal } from ".";
+import { artists } from "../data";
 
 interface CharacterDetail {
   name: string;
@@ -9,6 +11,7 @@ interface CharacterDetail {
 interface AlmanacEntry {
   id: string;
   modalId: string;
+  modalButtonClassnames?: string;
   title: string;
   image: { src: string; alt: string };
   theme: { detailText: string; summaryText: string };
@@ -24,6 +27,8 @@ const ALMANAC_ENTRIES: AlmanacEntry[] = [
   {
     id: "oscillo",
     modalId: "modal-abtOscillo",
+    modalButtonClassnames:
+      "hover:border-oscii03 hover:text-oscii04 hover:bg-oscii02/20",
     title: "About Oscillo 🦉",
     image: {
       src: "/images/owl comm_stroke.webp",
@@ -89,10 +94,32 @@ const ALMANAC_ENTRIES: AlmanacEntry[] = [
         they taught me."
       </>,
     ],
+    extras: [
+      <>
+        <img
+          src="/images/charimg-oscii.webp"
+          alt="Oscillo Character Page"
+          className="almanacCoverImg"
+        />
+        <p className="my-0">
+          Character sheet by{" "}
+          <a
+            href={artists.teevz.vgen}
+            className="text-secondary"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {artists.teevz.handle}
+          </a>
+        </p>
+      </>,
+    ],
   },
   {
     id: "snowtrap",
     modalId: "modal-abtSnowtrap",
+    modalButtonClassnames:
+      "hover:border-snowtrap03 hover:text-snowtrap07 hover:bg-snowtrap01/20",
     title: "About SnowTrap ❄️",
     image: {
       src: "/images/snowtrap_stroke.webp",
@@ -158,10 +185,32 @@ const ALMANAC_ENTRIES: AlmanacEntry[] = [
         href: "https://deeoscillostrix.github.io/snowtrap",
       },
     ],
+    extras: [
+      <>
+        <img
+          src="/images/charimg-snowtrap.webp"
+          alt="Oscillo Character Page"
+          className="almanacCoverImg"
+        />
+        <p className="my-0">
+          Doodle sheet by{" "}
+          <a
+            href={artists.orlandofox.website}
+            className="text-secondary"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {artists.orlandofox.handle}
+          </a>
+        </p>
+      </>,
+    ],
   },
   {
     id: "milo",
     modalId: "modal_abtMilo",
+    modalButtonClassnames:
+      "hover:border-milo05 hover:text-milo02 hover:bg-milo01/20",
     title: "About Milo 🔥",
     image: {
       src: "/images/milo.webp",
@@ -303,12 +352,16 @@ const Almanac = () => {
 };
 
 const AlmanacEntryModal = ({ entry }: { entry: AlmanacEntry }) => {
+  const thisClassname =
+    entry.modalButtonClassnames ?? entry.modalButtonClassnames;
+
   return (
     <MyModal
       modalId={entry.modalId}
       title={entry.title}
       btnStyle="btn-secondary"
       modalSize="large"
+      className={thisClassname}
     >
       <div className="lg:flex">
         {entry.image.src && (
@@ -345,6 +398,13 @@ const AlmanacEntryModal = ({ entry }: { entry: AlmanacEntry }) => {
           <p key={index}>{paragraph}</p>
         ))}
       </div>
+
+      {entry.extras &&
+        entry.extras.map((extra, index) => (
+          <React.Fragment key={`${entry.id}-extra-${index}`}>
+            {extra}
+          </React.Fragment>
+        ))}
 
       {entry.externalLinks &&
         entry.externalLinks.map((el, index) => (
