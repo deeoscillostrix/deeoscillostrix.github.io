@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, type ReactNode } from "react";
 import { ImageLightbox, MyModal } from ".";
 import { artists, author } from "../data";
 import type { LightboxImage } from "./ImageLightbox";
@@ -13,6 +13,7 @@ interface ArtItem {
 interface FursuitItem {
   src: string;
   alt: string;
+  caption?: string | ReactNode;
   showCaption?: boolean;
 }
 
@@ -276,7 +277,8 @@ const FursuitGrid = () => {
 
   return (
     <>
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+      {/* <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3"> */}
+      <div className="3xl:columns-4 columns-1 gap-4 sm:columns-xs md:columns-2xs xl:columns-3xs">
         <div className="text-center">
           <FursuitCredits />
         </div>
