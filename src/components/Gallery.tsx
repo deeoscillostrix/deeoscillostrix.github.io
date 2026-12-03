@@ -141,16 +141,16 @@ const FURSUIT_PHOTOS: FursuitItem[] = [
     alt: "Having fun at Chingay 2026! L to R: Kerac, Faye, Wulfric, Decro, Oscillo, Kuvon, Ares, Dusty",
   },
   {
+    src: "/images/fursuit/DSC02920.webp",
+    alt: "Just another standing candid shot. ^v^",
+  },
+  {
     src: "/images/fursuit/DSC02945.webp",
     alt: "Seeing double?",
   },
   {
     src: "/images/fursuit/ORA07623.webp",
     alt: "I would have put on my mortar board, but it's too small for this hoot's head. 😅",
-  },
-  {
-    src: "/images/fursuit/DSC02920.webp",
-    alt: "Just another standing candid shot. ^v^",
   },
   {
     src: "/images/fursuit/HM3A2pNawAAarhC.webp",
@@ -278,7 +278,7 @@ const FursuitGrid = () => {
   return (
     <>
       {/* <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3"> */}
-      <div className="3xl:columns-4 columns-1 gap-4 sm:columns-xs md:columns-2xs xl:columns-3xs">
+      <div className="3xl:columns-4 columns-1 sm:columns-xs md:columns-2xs md:gap-4 xl:columns-3xs">
         <div className="text-center">
           <FursuitCredits />
         </div>
