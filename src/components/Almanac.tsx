@@ -27,8 +27,9 @@ const ALMANAC_ENTRIES: AlmanacEntry[] = [
   {
     id: "oscillo",
     modalId: "modal-abtOscillo",
-    modalButtonClassnames:
-      "hover:border-oscii03 hover:text-oscii04 hover:bg-oscii02/20",
+    modalButtonClassnames: ["border-oscii03", "text-oscii04", "bg-oscii02/20"]
+      .map((cn) => `hover:${cn}`)
+      .join(" "),
     title: "About Oscillo 🦉",
     image: {
       src: "/images/owl comm_stroke.webp",
@@ -118,8 +119,13 @@ const ALMANAC_ENTRIES: AlmanacEntry[] = [
   {
     id: "snowtrap",
     modalId: "modal-abtSnowtrap",
-    modalButtonClassnames:
-      "hover:border-snowtrap03 hover:text-snowtrap07 hover:bg-snowtrap01/20",
+    modalButtonClassnames: [
+      "border-snowtrap03",
+      "text-snowtrap07",
+      "bg-snowtrap01/20",
+    ]
+      .map((cn) => `hover:${cn}`)
+      .join(" "),
     title: "About SnowTrap ❄️",
     image: {
       src: "/images/snowtrap_stroke.webp",
@@ -209,8 +215,9 @@ const ALMANAC_ENTRIES: AlmanacEntry[] = [
   {
     id: "milo",
     modalId: "modal_abtMilo",
-    modalButtonClassnames:
-      "hover:border-milo05 hover:text-milo02 hover:bg-milo01/20",
+    modalButtonClassnames: ["border-milo05", "text-milo02", "bg-milo01/20"]
+      .map((cn) => `hover:${cn}`)
+      .join(" "),
     title: "About Milo 🔥",
     image: {
       src: "/images/milo.webp",
