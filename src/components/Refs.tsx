@@ -20,7 +20,7 @@ const PaletteButtons = ({ palette }: { palette: string[] }) => {
   return (
     <div
       // style={{ gridTemplateColumns: `repeat(${columnCount}, minmax(0, 1fr))` }}
-      className="mx-auto mb-4 grid gap-4 lg:w-5/6 grid-cols-3 sm:grid-cols-5 md:grid-cols-6 xl:grid-cols-7 3xl:grid-cols-8"
+      className="3xl:grid-cols-8 mx-auto mb-4 grid grid-cols-3 gap-4 sm:grid-cols-5 md:grid-cols-6 lg:w-5/6 xl:grid-cols-7"
     >
       {palette.map((paletteColor, key) => (
         <button
@@ -57,7 +57,7 @@ const DisplayRef = ({ image }: { image: RefImage }) => {
           href={image.artistUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="hover:text-primary"
+          className="hover:text-secondary duration-150 ease-in-out"
         >
           {image.artist}
         </a>

@@ -135,6 +135,30 @@ const FURSUIT_PHOTOS: FursuitItem[] = [
     src: "/images/fursuit/_MAY1722.webp",
     alt: "Hi there! In LIFC 2025, I now have a mailman bag! ^v^",
   },
+  {
+    src: "/images/fursuit/DSC06435.webp",
+    alt: "Having fun at Chingay 2026! L to R: Kerac, Faye, Wulfric, Decro, Oscillo, Kuvon, Ares, Dusty",
+  },
+  {
+    src: "/images/fursuit/DSC02945.webp",
+    alt: "Seeing double?",
+  },
+  {
+    src: "/images/fursuit/ORA07623.webp",
+    alt: "I would have put on my mortar board, but it's too small for this hoot's head. 😅",
+  },
+  {
+    src: "/images/fursuit/DSC02920.webp",
+    alt: "Just another standing candid shot. ^v^",
+  },
+  {
+    src: "/images/fursuit/HM3A2pNawAAarhC.webp",
+    alt: "Didn't slip, I flew! 🤣 🦝: Ares, 🐑: Oreolis",
+  },
+  {
+    src: "/images/fursuit/photo_2026-09-19 03.11.43.webp",
+    alt: "Time to take off! ^v^",
+  },
 ];
 
 const FursuitCredits = () => {
@@ -176,7 +200,7 @@ const FursuitCredits = () => {
             {`${credit.text} `}
             <a
               href={credit.link}
-              className="text-secondary"
+              className="text-primary hover:text-secondary duration-150 ease-in-out"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -225,7 +249,7 @@ const ArtGrid = ({
                   src={image.src}
                   alt={image.alt}
                   loading="lazy"
-                  className="hover: h-auto w-full transform object-contain transition-transform ease-in-out hover:scale-105"
+                  className="w-full transform object-contain transition-transform ease-in-out hover:h-auto hover:scale-105"
                 />
               </button>
             </div>
@@ -245,34 +269,56 @@ const ArtGrid = ({
   );
 };
 
-const FursuitGrid = () => (
-  <>
-    <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-      <div className="text-center">
-        <FursuitCredits />
-      </div>
-      {FURSUIT_PHOTOS.map((image) => (
-        <div key={image.src} className="galleryDisplay">
-          <div className="imgContainer">
-            <img src={image.src} alt={image.alt} loading="lazy" />
-          </div>
-          {image.showCaption && <span className="text-sm">{image.alt}</span>}
-        </div>
-      ))}
-    </div>
+const FursuitGrid = () => {
+  const [selectedImage, setSelectedImage] = useState<LightboxImage | null>(
+    null,
+  );
 
-    <div>
-      <a
-        href={author.socials.furtrack}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="btn btn-accent btn-outline m-2 transition-all ease-in-out hover:scale-110"
-      >
-        More photos on FurTrack!
-      </a>
-    </div>
-  </>
-);
+  return (
+    <>
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <div className="text-center">
+          <FursuitCredits />
+        </div>
+        {FURSUIT_PHOTOS.map((image) => (
+          <div key={image.src} className="galleryDisplay">
+            <div className="imgContainer">
+              <button
+                type="button"
+                onClick={() => setSelectedImage(image)}
+                className="block w-full cursor-pointer border-0 bg-transparent p-0"
+              >
+                <img
+                  src={image.src}
+                  alt={image.alt}
+                  loading="lazy"
+                  className="w-full transform object-contain transition-transform ease-in-out hover:h-auto hover:scale-105"
+                />
+              </button>
+            </div>
+            {image.showCaption && <span className="text-sm">{image.alt}</span>}
+          </div>
+        ))}
+      </div>
+
+      <div>
+        <a
+          href={author.socials.furtrack}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn btn-accent btn-outline m-2 transition-all ease-in-out hover:scale-110"
+        >
+          More photos on FurTrack!
+        </a>
+      </div>
+
+      <ImageLightbox
+        image={selectedImage}
+        onClose={() => setSelectedImage(null)}
+      />
+    </>
+  );
+};
 
 export const ArtGallery = () => (
   <MyModal

@@ -6,6 +6,7 @@ export interface LightboxImage {
   artist?: string;
   artistUrl?: string;
   footer?: ReactNode;
+  photographer?: string;
 }
 
 const ImageLightbox = ({
@@ -14,6 +15,7 @@ const ImageLightbox = ({
 }: {
   image: LightboxImage | null;
   onClose: () => void;
+  isFursuitPhoto?: boolean;
 }) => {
   const isOpen = Boolean(image);
 
@@ -61,7 +63,7 @@ const ImageLightbox = ({
             />
 
             <div className="mt-3 text-base">
-              <span className="font-medium">{image.alt}</span>
+              <p className="font-medium">{image.alt}</p>
 
               {image.artist && (
                 <p>
@@ -70,7 +72,7 @@ const ImageLightbox = ({
                     href={image.artistUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-secondary"
+                    className="text-primary hover:text-secondary duration-150 ease-in-out"
                   >
                     {image.artist}
                   </a>
@@ -78,16 +80,16 @@ const ImageLightbox = ({
               )}
 
               {image.footer}
-
-              <button
-                type="button"
-                aria-label="Close image preview"
-                className="btn btn-sm btn-primary btn-outline py-2!"
-                onClick={onClose}
-              >
-                Close
-              </button>
             </div>
+
+            <button
+              type="button"
+              aria-label="Close image preview"
+              className="btn btn-sm btn-primary btn-outline py-2!"
+              onClick={onClose}
+            >
+              Close
+            </button>
           </>
         )}
       </div>

@@ -23,6 +23,36 @@ interface AlmanacEntry {
   hidden?: boolean;
 }
 
+interface ArtistCredit {
+  handle: string;
+  socialLink?: string;
+}
+
+const CharacterSheet = ({
+  src,
+  name,
+  imgArtist,
+}: {
+  src: string;
+  name: string;
+  imgArtist: ArtistCredit;
+}) => (
+  <>
+    <img src={src} alt={`${name} Character Page`} className="almanacCoverImg" />
+    <p className="my-0">
+      Character sheet by{" "}
+      <a
+        href={imgArtist.socialLink}
+        className="text-primary hover:text-secondary duration-150 ease-in-out"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {imgArtist.handle}
+      </a>
+    </p>
+  </>
+);
+
 const ALMANAC_ENTRIES: AlmanacEntry[] = [
   {
     id: "oscillo",
@@ -96,24 +126,32 @@ const ALMANAC_ENTRIES: AlmanacEntry[] = [
       </>,
     ],
     extras: [
-      <>
-        <img
-          src="/images/charimg-oscii.webp"
-          alt="Oscillo Character Page"
-          className="almanacCoverImg"
-        />
-        <p className="my-0">
-          Character sheet by{" "}
-          <a
-            href={artists.teevz.vgen}
-            className="text-secondary"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {artists.teevz.handle}
-          </a>
-        </p>
-      </>,
+      // <>
+      //   <img
+      //     src="/images/charimg-oscii.webp"
+      //     alt="Oscillo Character Page"
+      //     className="almanacCoverImg"
+      //   />
+      //   <p className="my-0">
+      //     Character sheet by{" "}
+      //     <a
+      //       href={artists.teevz.vgen}
+      //       className="text-primary hover:text-secondary duration-150 ease-in-out"
+      //       target="_blank"
+      //       rel="noopener noreferrer"
+      //     >
+      //       {artists.teevz.handle}
+      //     </a>
+      //   </p>
+      // </>,
+      <CharacterSheet
+        src="/images/charimg-oscii.webp"
+        name="Oscillo"
+        imgArtist={{
+          handle: artists.teevz.handle,
+          socialLink: artists.teevz.vgen,
+        }}
+      />,
     ],
   },
   {
@@ -192,24 +230,14 @@ const ALMANAC_ENTRIES: AlmanacEntry[] = [
       },
     ],
     extras: [
-      <>
-        <img
-          src="/images/charimg-snowtrap.webp"
-          alt="Oscillo Character Page"
-          className="almanacCoverImg"
-        />
-        <p className="my-0">
-          Doodle sheet by{" "}
-          <a
-            href={artists.orlandofox.website}
-            className="text-secondary"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {artists.orlandofox.handle}
-          </a>
-        </p>
-      </>,
+      <CharacterSheet
+        src="/images/charimg-snowtrap.webp"
+        name="SnowTrap"
+        imgArtist={{
+          handle: artists.orlandofox.handle,
+          socialLink: artists.orlandofox.website,
+        }}
+      />,
     ],
   },
   {

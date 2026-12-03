@@ -11,6 +11,11 @@
   --font-jetbrainsMono: "JetBrains Mono", monospace;
   --font-shantellSans: "Shantell Sans", sans-serif;
 
+  /* Muted Colors */
+  --color-primary-muted: #a7886b;
+  --color-secondary-muted: #dca978;
+  --color-accent-muted: #5ba582;
+
   /* Oscillo Colors */
   --color-oscii01: #dca978;
   --color-oscii02: #f3f0dc;
